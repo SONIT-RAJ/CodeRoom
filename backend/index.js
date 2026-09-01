@@ -14,9 +14,12 @@ const languageMap = {
 
 const app = express();
 const server = http.createServer(app);
+const allowedFrontendOrigin = process.env.FRONTEND_URL || "*";
 const io = new Server(server, {
   cors: {
-    origin: "*",
+    origin: allowedFrontendOrigin,
+    methods: ["GET", "POST"],
+    credentials: true,
   },
 });
 
