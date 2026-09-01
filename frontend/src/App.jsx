@@ -4,7 +4,10 @@ import io from "socket.io-client";
 import Editor from "@monaco-editor/react";
 import { v4 as uuid } from "uuid";
 
-const backendUrl = import.meta.env.VITE_BACKEND_URL || "http://localhost:5000";
+const backendUrl =
+  import.meta.env.BACKEND_URL ||
+  import.meta.env.VITE_BACKEND_URL ||
+  "http://localhost:5000";
 const socket = io(backendUrl);
 
 const App = () => {
