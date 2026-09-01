@@ -3,6 +3,7 @@ import express from "express";
 import http from "http";
 import { Server } from "socket.io";
 import path from "path";
+import { fileURLToPath } from "url";
 import axios from "axios";
 
 const languageMap = {
@@ -155,12 +156,15 @@ io.on("connection", (socket) => {
 });
 
 const port = process.env.PORT || 5000;
-const __dirname = path.resolve();
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const projectRoot = path.resolve(__dirname, "..");
+const frontendDistPath = path.join(projectRoot, "frontend", "dist");
 
-app.use(express.static(path.join(__dirname, "/frontend/dist")));
+app.use(express.static(frontendDistPath));
 
 app.get("*", (req, res) => {
-  res.sendFile(path.join(__dirname, "frontend", "dist", "index.html"));
+  res.sendFile(path.join(frontendDistPath, "index.html"));
 });
 
 server.listen(port, () => {
